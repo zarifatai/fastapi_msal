@@ -77,7 +77,7 @@ class MSALAuthorization:
         await self.handler.authorize_access_token(request=request, code=code, state=state)
         redirect_url = self.return_to_path
         if self.include_query_params_in_path and request.session.get("query_params"):
-            redirect_url = f"{self.return_to_path}?{request.session["query_params"]}"
+            redirect_url = f"{self.return_to_path}?{request.session['query_params']}"
         return RedirectResponse(url=redirect_url, headers=dict(request.headers.items()))
 
     async def _post_token_route(
